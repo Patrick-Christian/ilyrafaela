@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Istriku Tercinta 🌸</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: linear-gradient(160deg, #fce4ec 0%, #ffd6e7 40%, #ffe4f0 70%, #fce4ec 100%);
+    font-family: 'Lato', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Soft bubble background */
+  .bubbles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), rgba(255,182,209,0.3));
+    animation: floatBubble linear infinite;
+  }
+  @keyframes floatBubble {
+    0%   { transform: translateY(110vh) scale(0.8); opacity: 0; }
+    10%  { opacity: 0.5; }
+    90%  { opacity: 0.2; }
+    100% { transform: translateY(-100px) scale(1.1); opacity: 0; }
+  }
+
+  /* ===== CANVAS SECTION ===== */
+  .canvas-section {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 20px;
+  }
+
+  h1.title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #c2185b;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    text-align: center;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 20px rgba(244,143,177,0.5);
+  }
+
+  .subtitle {
+    color: #c2607f;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0.8;
+  }
+
+  canvas {
+    border-radius: 20px;
+    box-shadow:
+      0 0 0 3px rgba(255,255,255,0.8),
+      0 8px 40px rgba(244,143,177,0.4),
+      0 0 80px rgba(248,187,208,0.5);
+    background: #fff0f5;
+  }
+
+  /* ===== LETTER SECTION ===== */
+  .letter-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 40px auto 60px;
+    padding: 0 20px;
+  }
+
+  .letter-card {
+    background: #fff8fb;
+    border-radius: 16px;
+    padding: 50px 55px;
+    box-shadow:
+      0 0 0 2px rgba(244,143,177,0.3),
+      0 20px 60px rgba(233,30,140,0.08),
+      0 4px 20px rgba(244,143,177,0.2);
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 1.5s ease 0.5s both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .letter-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #f48fb1, #fce4ec, #f8bbd0, #fce4ec, #f48fb1);
+  }
+
+  .letter-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #fce4ec, #f48fb1, #fce4ec, #f48fb1, #fce4ec);
+  }
+
+  .corner-deco {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.18;
+  }
+  .corner-deco.tl { top: 14px; left: 16px; transform: rotate(-20deg); }
+  .corner-deco.tr { top: 14px; right: 16px; transform: rotate(20deg); }
+  .corner-deco.bl { bottom: 14px; left: 16px; transform: rotate(20deg); }
+  .corner-deco.br { bottom: 14px; right: 16px; transform: rotate(-20deg); }
+
+  .letter-date {
+    font-size: 0.78rem;
+    color: #c2869a;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+
+  .letter-salutation {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.5rem;
+    color: #c2185b;
+    margin-bottom: 22px;
+  }
+
+  .letter-body p {
+    font-size: 0.97rem;
+    line-height: 1.9;
+    color: #6d3b4f;
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+
+  .letter-body p strong {
+    color: #c2185b;
+    font-weight: 500;
+  }
+
+  .letter-closing { margin-top: 32px; }
+
+  .letter-closing p {
+    font-size: 0.95rem;
+    color: #a06070;
+    margin-bottom: 4px;
+  }
+
+  .letter-signature {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.8rem;
+    color: #c2185b;
+    margin-top: 10px;
+  }
+
+  .heart-divider {
+    text-align: center;
+    color: #f48fb1;
+    font-size: 1.2rem;
+    letter-spacing: 8px;
+    margin: 20px 0;
+    opacity: 0.7;
+  }
+
+  .floating-petal {
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatDown linear infinite;
+  }
+
+  @keyframes floatDown {
+    0%   { transform: translateY(-50px) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.3; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  @media (max-width: 600px) {
+    .letter-card { padding: 35px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bubbles" id="bubbles"></div>
+<div id="petals"></div>
+
+<div class="canvas-section">
+  <h1 class="title">Untukmu, Belahan Jiwaku 🌸</h1>
+  <p class="subtitle">dengan segenap cinta &amp; penyesalan</p>
+  <canvas id="flowerCanvas" width="460" height="460"></canvas>
+</div>
+
+<div class="letter-wrapper">
+  <div class="letter-card">
+    <span class="corner-deco tl">🌸</span>
+    <span class="corner-deco tr">🌹</span>
+    <span class="corner-deco bl">🌷</span>
+    <span class="corner-deco br">🌺</span>
+
+    <div class="letter-date" id="letterDate"></div>
+    <div class="letter-salutation">Istriku yang paling aku cintai,</div>
+
+    <div class="letter-body">
+      <p>
+        Aku menulis surat ini dengan hati yang penuh penyesalan dan rasa sayang yang tak terhingga untukmu.
+        Aku tahu bahwa kata-kata mungkin tidak cukup untuk menggambarkan betapa menyesalnya aku atas
+        sikap dan perkataanku yang mungkin telah menyakiti hatimu.
+      </p>
+
+      <div class="heart-divider">♥ ♥ ♥</div>
+
+      <p>
+        Kamu adalah wanita terhebat yang pernah hadir dalam hidupku. Kamu adalah <strong>rumahku</strong>,
+        tempat aku pulang, tempat aku menemukan ketenangan di tengah badai kehidupan.
+        Dan ketika aku menyakitimu — dengan sengaja atau tidak — aku sejatinya sedang melukai
+        bagian terbaik dari diriku sendiri.
+      </p>
+
+      <p>
+        Aku meminta maaf dari lubuk hati yang paling dalam. Bukan karena terpaksa,
+        melainkan karena aku sungguh-sungguh <strong>menyesal</strong> dan ingin menjadi
+        suami yang lebih baik — setiap hari, setiap saat, sepanjang napas ini masih ada.
+      </p>
+
+      <p>
+        Maafkan aku atas semua kekuranganku. Atas kata-kata yang tak seharusnya terucap,
+        atas sikap yang tak seharusnya kuberikan, dan atas setiap momen di mana aku gagal
+        menunjukkan betapa <strong>berharganya kamu</strong> bagiku.
+      </p>
+
+      <p>
+        Aku berjanji akan terus belajar, terus tumbuh, dan terus berusaha menjadi
+        pendamping yang kamu layak dapatkan. Karena kamu bukan hanya istriku —
+        kamu adalah <strong>cahaya hidupku</strong>, alasan aku ingin menjadi
+        versi terbaik dari diriku.
+      </p>
+
+      <div class="heart-divider">♥ ♥ ♥</div>
+
+      <p>
+        Dengan bunga ini — meski hanya di layar — aku kirimkan seluruh cinta,
+        harapan, dan ketulusanku. Semoga hatimu melunak, dan kita bisa kembali
+        berjalan bersama, tangan dalam tangan, seperti yang selalu kuimpikan.
+      </p>
+    </div>
+
+    <div class="letter-closing">
+      <p>Dengan cinta yang tulus dan tiada batas,</p>
+      <div class="letter-signature">Suamimu 💕</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// DATE
+const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const d = new Date();
+document.getElementById('letterDate').textContent = `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+
+// BUBBLES
+const bubblesEl = document.getElementById('bubbles');
+for (let i = 0; i < 22; i++) {
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  const sz = 20 + Math.random() * 80;
+  b.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;bottom:-100px;animation-delay:${Math.random()*20}s;animation-duration:${12+Math.random()*15}s;`;
+  bubblesEl.appendChild(b);
+}
+
+// FLOATING PETALS
+const petalsEl = document.getElementById('petals');
+for (let i = 0; i < 20; i++) {
+  const p = document.createElement('div');
+  p.className = 'floating-petal';
+  p.textContent = ['🌸','🌸','🌷','🌸','🌸'][Math.floor(Math.random()*5)];
+  p.style.cssText = `left:${Math.random()*100}%;top:-60px;font-size:${0.9+Math.random()*1.2}rem;animation-delay:${Math.random()*18}s;animation-duration:${10+Math.random()*12}s;`;
+  petalsEl.appendChild(p);
+}
+
+// CANVAS
+const canvas = document.getElementById('flowerCanvas');
+const ctx = canvas.getContext('2d');
+const W = canvas.width, H = canvas.height;
+const cx = W/2, cy = H/2;
+const commands = [];
+
+function toRad(d) { return d * Math.PI / 180; }
+
+function buildCommands() {
+  const layers = [
+    { petals:12, petalLen:110, petalWidth:28, color:'#f48fb1', rot:0 },
+    { petals:12, petalLen:88,  petalWidth:22, color:'#fbbcd0', rot:15 },
+    { petals:8,  petalLen:62,  petalWidth:15, color:'#f06292', rot:8 },
+  ];
+  layers.forEach(layer => {
+    for (let i=0; i<layer.petals; i++) {
+      commands.push({ type:'petal', angle:(360/layer.petals)*i+layer.rot, len:layer.petalLen, width:layer.petalWidth, color:layer.color });
+    }
+  });
+  commands.push({type:'stem'},{type:'leaf',side:'left'},{type:'leaf',side:'right'},{type:'center'});
+}
+
+function lighten(hex, amount) {
+  const r=parseInt(hex.slice(1,3),16), g=parseInt(hex.slice(3,5),16), b=parseInt(hex.slice(5,7),16);
+  const h = v => Math.min(255,v+amount).toString(16).padStart(2,'0');
+  return `#${h(r)}${h(g)}${h(b)}`;
+}
+
+function drawBg() {
+  const bg = ctx.createRadialGradient(cx,cy,0,cx,cy,240);
+  bg.addColorStop(0,'#fff0f5');
+  bg.addColorStop(0.5,'#ffe4ee');
+  bg.addColorStop(1,'#ffd6e7');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0,0,W,H);
+}
+
+function drawPetal(angle, len, width, color, progress) {
+  ctx.save();
+  ctx.translate(cx,cy);
+  ctx.rotate(toRad(angle));
+  const l=len*progress, w=width*progress;
+  const grad = ctx.createLinearGradient(0,0,0,-l);
+  grad.addColorStop(0, color);
+  grad.addColorStop(0.5, lighten(color,35));
+  grad.addColorStop(1, lighten(color,65));
+  ctx.beginPath();
+  ctx.moveTo(0,0);
+  ctx.bezierCurveTo(-w,-l*0.4,-w*0.6,-l*0.8,0,-l);
+  ctx.bezierCurveTo(w*0.6,-l*0.8,w,-l*0.4,0,0);
+  ctx.fillStyle = grad;
+  ctx.globalAlpha = 0.92;
+  ctx.fill();
+  ctx.strokeStyle = lighten(color,15);
+  ctx.lineWidth = 0.6;
+  ctx.globalAlpha = 0.25;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawStem(progress) {
+  ctx.save();
+  ctx.translate(cx,cy);
+  ctx.beginPath();
+  ctx.moveTo(0,0);
+  const h=140*progress;
+  ctx.bezierCurveTo(8,h*0.3,-6,h*0.6,2,h);
+  ctx.strokeStyle='#81c784';
+  ctx.lineWidth=5;
+  ctx.globalAlpha=0.9;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawLeaf(side, progress) {
+  const sign = side==='left' ? -1 : 1;
+  ctx.save();
+  ctx.translate(cx+sign*2, cy+70*progress);
+  ctx.beginPath();
+  ctx.moveTo(0,0);
+  ctx.bezierCurveTo(sign*40,-10,sign*50,20,sign*10,35);
+  ctx.bezierCurveTo(sign*5,15,0,10,0,0);
+  const lg = ctx.createLinearGradient(0,0,sign*40,35);
+  lg.addColorStop(0,'#a5d6a7');
+  lg.addColorStop(1,'#66bb6a');
+  ctx.fillStyle=lg;
+  ctx.globalAlpha=0.85;
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawCenter(progress) {
+  if (progress<0.5) return;
+  const p=(progress-0.5)*2;
+  ctx.save();
+  ctx.translate(cx,cy);
+  ctx.beginPath();
+  ctx.arc(0,0,22*p,0,Math.PI*2);
+  const cg=ctx.createRadialGradient(0,0,0,0,0,22);
+  cg.addColorStop(0,'#fff9c4');
+  cg.addColorStop(0.5,'#fff176');
+  cg.addColorStop(1,'#ffd54f');
+  ctx.fillStyle=cg;
+  ctx.globalAlpha=1;
+  ctx.fill();
+  for (let i=0;i<12;i++) {
+    const a=(i/12)*Math.PI*2;
+    ctx.beginPath();
+    ctx.arc(Math.cos(a)*13,Math.sin(a)*13,2.5,0,Math.PI*2);
+    ctx.fillStyle='#ffb300';
+    ctx.globalAlpha=0.9;
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+buildCommands();
+const totalFrames=160;
+let frame=0;
+function easeOut(t){return 1-Math.pow(1-t,3);}
+
+function animate() {
+  ctx.clearRect(0,0,W,H);
+  drawBg();
+  const t=Math.min(frame/totalFrames,1);
+  drawStem(easeOut(Math.min(t/0.2,1)));
+  if(t>0.15){const lT=easeOut(Math.min((t-0.15)/0.2,1));drawLeaf('left',lT);drawLeaf('right',lT);}
+  if(t>0.2){const pt=easeOut(Math.min((t-0.2)/0.5,1));commands.filter(c=>c.type==='petal'&&c.len===110).forEach(c=>drawPetal(c.angle,c.len,c.width,c.color,pt));}
+  if(t>0.35){const pt=easeOut(Math.min((t-0.35)/0.4,1));commands.filter(c=>c.type==='petal'&&c.len===88).forEach(c=>drawPetal(c.angle,c.len,c.width,c.color,pt));}
+  if(t>0.5){const pt=easeOut(Math.min((t-0.5)/0.35,1));commands.filter(c=>c.type==='petal'&&c.len===62).forEach(c=>drawPetal(c.angle,c.len,c.width,c.color,pt));}
+  if(t>0.7){const gt=easeOut(Math.min((t-0.7)/0.3,1));ctx.save();ctx.translate(cx,cy);const glow=ctx.createRadialGradient(0,0,0,0,0,45);glow.addColorStop(0,`rgba(255,240,100,${0.4*gt})`);glow.addColorStop(1,'rgba(255,240,100,0)');ctx.fillStyle=glow;ctx.beginPath();ctx.arc(0,0,45,0,Math.PI*2);ctx.fill();ctx.restore();}
+  if(t>0.75){drawCenter(easeOut(Math.min((t-0.75)/0.25,1)));}
+  frame++;
+  if(frame<=totalFrames+10) requestAnimationFrame(animate);
+  else idleAnimate();
+}
+
+let idleFrame=0;
+function idleAnimate(){
+  ctx.clearRect(0,0,W,H);
+  drawBg();
+  const pulse=Math.sin(idleFrame*0.03)*0.5+0.5;
+  const glowR=130+pulse*20;
+  const og=ctx.createRadialGradient(cx,cy,0,cx,cy,glowR);
+  og.addColorStop(0,`rgba(244,143,177,${0.07+pulse*0.1})`);
+  og.addColorStop(1,'rgba(244,143,177,0)');
+  ctx.fillStyle=og;
+  ctx.beginPath();
+  ctx.arc(cx,cy,glowR,0,Math.PI*2);
+  ctx.fill();
+  drawStem(1);drawLeaf('left',1);drawLeaf('right',1);
+  commands.filter(c=>c.type==='petal').forEach(c=>drawPetal(c.angle+Math.sin(idleFrame*0.015)*0.5,c.len,c.width,c.color,1));
+  ctx.save();ctx.translate(cx,cy);
+  const g=ctx.createRadialGradient(0,0,0,0,0,50);
+  g.addColorStop(0,`rgba(255,240,80,${0.2+pulse*0.2})`);
+  g.addColorStop(1,'rgba(255,240,80,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,50,0,Math.PI*2);ctx.fill();ctx.restore();
+  drawCenter(1);
+  idleFrame++;
+  requestAnimationFrame(idleAnimate);
+}
+
+animate();
+</script>
+</body>
+</html>
